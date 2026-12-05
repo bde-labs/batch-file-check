@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -v
+python3 -B -m batch_file_check openai-input samples/openai-valid.jsonl
+python3 -B -m batch_file_check anthropic-input samples/anthropic-valid.json
+python3 -B -m batch_file_check --json openai-results samples/openai-results-input.jsonl samples/openai-output-valid.jsonl samples/openai-errors-valid.jsonl > /dev/null
+python3 -B -m batch_file_check anthropic-results samples/anthropic-valid.json samples/anthropic-results-valid.jsonl > /dev/null
+expect_exit() {
+    local expected="$1"
+    shift
+    local actual=0
+    python3 -B -m batch_file_check "$@" > /dev/null 2>&1 || actual=$?
+    [[ "$actual" -eq "$expected" ]]
+}
+expect_exit 1 openai-input samples/openai-bad.jsonl
+expect_exit 1 anthropic-input samples/anthropic-bad.json
+expect_exit 1 openai-results samples/openai-results-input.jsonl samples/openai-output-bad.jsonl
+expect_exit 1 anthropic-results samples/anthropic-valid.json samples/anthropic-results-bad.jsonl
+expect_exit 2 openai-input samples/empty.jsonl
+invalid_utf8=$(mktemp)
+trap 'rm -f "$invalid_utf8"' EXIT
+python3 -B -c 'import pathlib, sys; pathlib.Path(sys.argv[1]).write_bytes(b"\xff\xfe\n")' "$invalid_utf8"
+expect_exit 2 openai-input "$invalid_utf8"
+expect_exit 2 openai-input samples/missing.jsonl
+if find . -type d -name __pycache__ -print -quit | grep -q .; then
+    echo 'Unexpected __pycache__ directory' >&2
+    exit 1
+fi

@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "custom_id": "req.1",
+      "params": {
+        "model": "demo-claude-a",
+        "max_tokens": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with the word blue."
+          }
+        ],
+        "stream": true,
+        "speed": "fast",
+        "fallbacks": [
+          "demo-claude-b"
+        ]
+      }
+    }
+  ]
+}
