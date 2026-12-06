@@ -1,0 +1,3 @@
+{"custom_id": "request-1", "method": "POST", "url": "/v1/responses", "body": {"model": "demo-model-a", "input": "Reply with the word blue."}}
+{"custom_id": "request-2", "method": "POST", "url": "/v1/responses", "body": {"model": "demo-model-a", "input": "Reply with the word blue."}}
+{"custom_id": "request-3", "method": "POST", "url": "/v1/responses", "body": {"model": "demo-model-a", "input": "Reply with the word blue."}}
