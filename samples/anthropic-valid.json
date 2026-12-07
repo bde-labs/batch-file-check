@@ -1,0 +1,30 @@
+{
+  "requests": [
+    {
+      "custom_id": "my-first-request",
+      "params": {
+        "model": "demo-claude-a",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with the word blue."
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "my-second-request",
+      "params": {
+        "model": "demo-claude-a",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with the word blue."
+          }
+        ]
+      }
+    }
+  ]
+}
